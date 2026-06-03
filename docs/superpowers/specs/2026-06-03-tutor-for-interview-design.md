@@ -199,6 +199,10 @@ Le skill `.claude/commands/tutor.md` doit :
 - Mettre à jour `memory/progress.md` en fin de session
 - Ne jamais sauter l'étape de calibrage initial si `progress.md` est vide
 
+**Rotation des topics :** chaque session travaille un seul topic. L'ordre par défaut est DBT → SQL → GCP → Power BI → cycle recommence. L'utilisateur peut demander explicitement un topic différent en lançant `/tutor dbt` ou `/tutor sql`.
+
+**Gestion des réponses incorrectes :** si la réponse est fausse, l'agent donne un indice et laisse une seconde chance. Si la deuxième tentative est aussi fausse, il révèle et explique la correction complète. Aucun XP accordé, mais la question est marquée "à revoir" dans `progress.md` pour être reproposée lors de la prochaine session sur ce topic.
+
 ---
 
 ## 9. CLAUDE.md
